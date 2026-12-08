@@ -1,22 +1,22 @@
-# LabPilot
 
-Lab record generator for Saveetha Engineering College (React + TypeScript + Vite + Tailwind v4).
-Dashboard, live A4 preview with QR codes, PDF + Word export, JSON backup/restore. Records are stored in the browser (localStorage).
+# LabPilot – Smart Lab Record Generator
 
-## Run
-```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/ (static, host anywhere)
-```
+**LabPilot** is a web-based laboratory record generator designed to simplify and streamline the process of creating, organizing, and maintaining lab records.
 
-## Structure
-- `src/lib/records.ts` – localStorage store (useSyncExternalStore), CRUD, backup merge
-- `src/lib/lab.ts` – column weights (7, 11, 42, 14, 9, 13), link checks, completion
-- `src/lib/export-pdf.ts`, `export-docx.ts` – PDF / Word generation
-- `src/components/` – Sidebar, RecordPage (794px A4 paper), ExperimentCard, WelcomeScreen, ...
-- `src/pages/` – Dashboard, Editor
-- `public/images/college-logo.png` – replace with the original logo (same filename)
-- `supabase/schema.sql` – optional: tables + row-level security for per-user cloud storage (Google sign-in not wired in yet)
+It allows students to create structured laboratory records, preview them in a realistic A4 layout, and export them as PDF or Word documents. Each experiment can also include a QR code linking directly to its corresponding GitHub repository, making source code and experiment references easily accessible.
 
-Routing uses a hash router (`/#/record/<id>`), so it works on any static host without rewrite rules.
+## Features
+
+- **Lab Record Generation:** Create structured and well-formatted laboratory records.
+- **Live A4 Preview:** Preview records in an A4 document layout before exporting.
+- **PDF & Word Export:** Download completed lab records in PDF or DOCX format.
+- **QR Code Integration:** Generate QR codes that link directly to experiment-specific GitHub repositories.
+- **Record Management:** Organize and manage laboratory records in one place.
+- **Data Backup & Restore:** Export and import records using JSON backup files.
+- **User-Friendly Interface:** Simple and intuitive design for a smooth documentation experience.
+
+## Purpose
+
+LabPilot aims to eliminate the repetitive and time-consuming process of manually preparing laboratory records. By combining document generation, QR code integration, and GitHub connectivity, it brings traditional lab documentation into a more organized digital workflow.
+
+**Create. Preview. Export. Scan.**
