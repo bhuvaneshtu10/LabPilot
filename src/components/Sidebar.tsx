@@ -1,7 +1,5 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { useRef } from "react";
-import { toast } from "sonner";
-import { LayoutGrid, FileEdit, Download, Upload } from "lucide-react";
+import { LayoutGrid, FileEdit } from "lucide-react";
 import { Switch } from "./Switch";
 import { useTheme } from "@/lib/theme";
 import { getLastOpened, recordActions } from "@/lib/records";
@@ -9,37 +7,12 @@ import { getLastOpened, recordActions } from "@/lib/records";
 export function Sidebar() {
   const { dark, toggle } = useTheme();
   const navigate = useNavigate();
-  const fileRef = useRef<HTMLInputElement>(null);
 
   const openEditor = () => {
     const all = recordActions.all();
     const last = getLastOpened();
     const id = all.find((r) => r.id === last)?.id ?? all[0]?.id;
     if (id) navigate(`/record/${id}`);
-  };
-
-  const backup = () => {
-    const blob = new Blob([JSON.stringify(recordActions.all(), null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `labpilot-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
-    toast.success("Backup downloaded");
-  };
-
-  const restore = async (f: File | undefined) => {
-    if (!f) return;
-    try {
-      const n = recordActions.merge(JSON.parse(await f.text()));
-      toast.success(`Restored ${n} record(s)`);
-    } catch {
-      toast.error("That file is not a valid LabPilot backup");
-    }
-    if (fileRef.current) fileRef.current.value = "";
   };
 
   return (
@@ -57,9 +30,6 @@ export function Sidebar() {
       <div className="col-start-2 row-start-1 justify-self-end px-2 md:mb-2 md:justify-self-auto">
         <Switch label="Dark mode" checked={dark} onChange={toggle} />
       </div>
-      <button onClick={backup} className="nav-btn col-start-1 row-start-3 w-full justify-start md:w-auto"><Download className="size-4" /> Backup (JSON)</button>
-      <button onClick={() => fileRef.current?.click()} className="nav-btn col-start-2 row-start-3 w-full justify-start md:w-auto"><Upload className="size-4" /> Restore backup</button>
-      <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => restore(e.target.files?.[0])} />
     </aside>
   );
 }

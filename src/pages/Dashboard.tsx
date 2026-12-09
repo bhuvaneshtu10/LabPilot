@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Plus, Search } from "lucide-react";
 import { toast } from "sonner";
 import { recordActions, useRecords, type LabRecord } from "@/lib/records";
-import { completion, isComplete, isValidLink } from "@/lib/lab";
+import { isValidLink } from "@/lib/lab";
 import { ConfirmModal } from "@/components/ConfirmModal";
 
 export default function Dashboard() {
@@ -17,8 +17,6 @@ export default function Dashboard() {
     ["Records", records.length],
     ["Experiments", exps.length],
     ["QR codes", exps.filter((e) => isValidLink(e.link)).length],
-    ["Completion", `${exps.length ? Math.round((exps.filter(isComplete).length / exps.length) * 100) : 0}%`],
-    ["Marks entered", exps.filter((e) => e.mark.trim()).length],
   ] as const;
   const term = q.trim().toLowerCase();
   const list = records.filter((r) => !term || [r.course, r.name, r.regNo].some((s) => s.toLowerCase().includes(term)));
@@ -31,7 +29,7 @@ export default function Dashboard() {
         <h1 className="font-display text-2xl font-bold md:text-3xl">Dashboard</h1>
         <button className="btn-primary" onClick={create}><Plus className="size-4" /> New record</button>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {stats.map(([label, v]) => (
           <div key={label} className="card !p-4">
             <div className="text-xs text-muted-foreground">{label}</div>
@@ -45,15 +43,13 @@ export default function Dashboard() {
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {list.map((r) => {
-          const pct = completion(r);
           return (
             <div key={r.id} className="card flex min-w-0 flex-col gap-3">
               <div className="min-w-0">
                 <h3 className="font-display truncate font-semibold">{r.course || "Untitled course"}</h3>
                 <p className="truncate text-sm text-muted-foreground">{r.name || "No name"} · {r.regNo || "No register number"}</p>
               </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-border"><div className="h-full bg-success transition-all" style={{ width: `${pct}%` }} /></div>
-              <p className="text-xs text-muted-foreground">{r.experiments.length} experiments · {pct}% complete · edited {new Date(r.updatedAt).toLocaleDateString()}</p>
+              <p className="text-xs text-muted-foreground">{r.experiments.length} experiments · edited {new Date(r.updatedAt).toLocaleDateString()}</p>
               <div className="mt-auto flex gap-2">
                 <Link to={`/record/${r.id}`} className="btn-primary">Open</Link>
                 <button className="btn-ghost" onClick={() => { recordActions.duplicate(r.id); toast.success("Record duplicated"); }}>Duplicate</button>

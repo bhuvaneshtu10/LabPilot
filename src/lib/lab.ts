@@ -1,4 +1,4 @@
-import type { Experiment, LabRecord, LayoutOptions } from "./records";
+import type { LayoutOptions } from "./records";
 
 export function normalizeLink(link: string): string {
   const t = link.trim();
@@ -20,13 +20,6 @@ export function isValidLink(link: string): boolean {
 export function formatDate(iso: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   return m ? `${m[3]}/${m[2]}/${m[1]}` : "";
-}
-
-export const isComplete = (e: Experiment) => e.name.trim() !== "" && isValidLink(e.link) && e.date !== "";
-
-export function completion(r: LabRecord): number {
-  if (!r.experiments.length) return 0;
-  return Math.round((r.experiments.filter(isComplete).length / r.experiments.length) * 100);
 }
 
 export type ColumnKey = "exp" | "date" | "name" | "qr" | "mark" | "signature";

@@ -15,7 +15,7 @@ export type LabRecord = {
 
 const KEY = "labpilot.records.v1";
 const LAST = "labpilot.last";
-export const DEFAULT_COURSE = "19AI405 - Fundamentals of Artificial Intelligence";
+const LEGACY_DEFAULT_COURSE = "19AI405 - Fundamentals of Artificial Intelligence";
 
 export const newId = () => crypto.randomUUID();
 export function todayIso() {
@@ -31,7 +31,7 @@ export function blankRecord(seed: Partial<LabRecord> = {}): LabRecord {
   const options: LayoutOptions = { qr: true, date: true, mark: true, signature: true, autoDate: true };
   return {
     id: newId(),
-    course: DEFAULT_COURSE,
+    course: "",
     name: "",
     regNo: "",
     declDate: todayIso(),
@@ -88,6 +88,7 @@ function normalize(x: unknown): LabRecord | null {
     ...base,
     ...r,
     id: r.id,
+    course: r.course === LEGACY_DEFAULT_COURSE ? "" : (r.course ?? base.course),
     options: { ...base.options, ...(r.options ?? {}) },
     experiments: Array.isArray(r.experiments)
       ? r.experiments.map((e) => ({ ...blankExperiment(false), ...e }))
@@ -141,16 +142,6 @@ export const recordActions = {
     next.splice(i + 1, 0, copy);
     commit(next);
     return copy;
-  },
-  /** Merge by id: incoming records replace same-id records, new ones are added. */
-  merge(incoming: unknown): number {
-    const list = (Array.isArray(incoming) ? incoming : [])
-      .map(normalize)
-      .filter((r): r is LabRecord => r !== null);
-    const map = new Map(snap.records.map((r) => [r.id, r]));
-    list.forEach((r) => map.set(r.id, r));
-    commit([...map.values()]);
-    return list.length;
   },
   all: () => snap.records,
 };

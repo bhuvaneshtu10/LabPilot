@@ -47,8 +47,8 @@ export const RecordPage = forwardRef<HTMLDivElement, { record: LabRecord }>(func
         </tbody>
       </table>
       <p className="mt-10 font-bold">{DECLARATION}</p>
-      <div className="mt-5 flex justify-between font-bold"><span>Name : {r.name}</span><span>Register Number : {r.regNo}</span></div>
-      <div className="mt-4 flex justify-between font-bold"><span>Date : {formatDate(r.declDate)}</span><span>Learner's Signature</span></div>
+      <div className="mt-5 flex justify-between pr-8 font-bold"><span>Name : {r.name}</span><span>Register Number : {r.regNo}</span></div>
+      <div className="mt-4 flex justify-between pr-8 font-bold"><span>Date : {formatDate(r.declDate)}</span><span>Learner's Signature</span></div>
     </div>
   );
 });

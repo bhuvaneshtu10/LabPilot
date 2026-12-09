@@ -12,7 +12,7 @@ It allows students to create structured laboratory records, preview them in a re
 - **PDF & Word Export:** Download completed lab records in PDF or DOCX format.
 - **QR Code Integration:** Generate QR codes that link directly to experiment-specific GitHub repositories.
 - **Record Management:** Organize and manage laboratory records in one place.
-- **Data Backup & Restore:** Export and import records using JSON backup files.
+- **Browser-Based Storage:** Records stay in this browser without requiring a login.
 - **User-Friendly Interface:** Simple and intuitive design for a smooth documentation experience.
 
 ## Purpose

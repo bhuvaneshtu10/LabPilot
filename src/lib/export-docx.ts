@@ -86,7 +86,7 @@ export async function exportDocx(r: LabRecord) {
     }),
   );
 
-  const right = { type: TabStopType.RIGHT, position: CONTENT };
+  const right = { type: TabStopType.RIGHT, position: CONTENT - 480 };
   const spread = (left: string, rightText: string) =>
     new Paragraph({
       tabStops: [right],

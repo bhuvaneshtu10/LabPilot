@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
-import { ArchiveRestore, BookOpen, ClipboardList, FileText, QrCode } from "lucide-react";
+import { BookOpen, ClipboardList, FileText, QrCode } from "lucide-react";
 
 const COUNTDOWN_MS = 6_000;
 
 const features = [
-  { icon: ClipboardList, title: "Records at a glance", detail: "Search, duplicate, and track experiment completion and marks." },
+  { icon: ClipboardList, title: "Records at a glance", detail: "Search, duplicate, and manage your experiments." },
   { icon: BookOpen, title: "Experiment workspace", detail: "Manage course details, experiment dates, page numbers, and links." },
   { icon: QrCode, title: "SEC-format preview", detail: "Preview your record live with linked QR codes and flexible columns." },
   { icon: FileText, title: "PDF and Word exports", detail: "Download a finished record as a PDF or editable Word file." },
-  { icon: ArchiveRestore, title: "JSON backup and restore", detail: "Save a backup file and merge it back into your records later." },
 ];
 
 export function WelcomeScreen({ onEnter }: { onEnter: () => void }) {
